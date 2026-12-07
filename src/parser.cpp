@@ -4,8 +4,8 @@
 #include <math.h>
 #include <string.h>
 
-const char* s = NULL;
-int pos = 0;
+const char* s = NULL; // обрабатываемая строка
+int pos = 0; // текущая позиция
 
 Node* get_n() {
     double val = 0;
@@ -31,7 +31,7 @@ Node* get_n() {
     return make_num(val);
 }
 
-Node* get_trig(bool* is_read) {
+Node* get_trig() {
     int func = 0;
     Node* arg = NULL;
     int old_p = pos;
@@ -97,7 +97,6 @@ Node* get_trig(bool* is_read) {
     }
 
     if (old_p == pos) {
-        *is_read = true;
         return NULL;
     } else {
         arg = get_p();
@@ -108,15 +107,18 @@ Node* get_trig(bool* is_read) {
 Node* get_parens() {
     assert(s[pos] == '(');
     pos++;
-    double val = get_e();
+    Node* val = get_e();
     assert(s[pos] == ')');
     pos++;
 
     return val;
 }
 
+Node* get_var() {
+}
+
 Node* get_p() {
-    double val = 0;
+    Node* val = 0;
 
     bool neg_flag = false;
     if (s[pos] == '-') {
@@ -127,53 +129,57 @@ Node* get_p() {
     if (s[pos] == '(') {
         val = get_parens();
     } else if ('a' <= s[pos] && s[pos] <= 'z') {
-        bool is_read; // задел для переменных
-        val = get_trig(&is_read);
+        val = get_trig();
+
+        if (val == NULL)
+            val = get_var();
     } else {
         val = get_n();
     }
 
-    if (neg_flag)
-        val *= -1;
+    if (neg_flag) {
+        Node* neg = make_num(-1);
+        val = make_op('*', neg, val);
+    }
 
     return val;
 }
 
 Node* get_d() {
-    double val = get_p();
+    Node* val = get_p();
     while (s[pos] == '^') {
         pos++;
-        double val2 = get_p();
-        val = pow(val, val2);
+        Node* val2 = get_p();
+        val = make_op('^', val, val2);
     }
     return val;
 }
 
 Node* get_t() {
-    double val = get_d();
+    Node* val = get_d();
     while (s[pos] == '*' || s[pos] == '/') {
         char op = s[pos];
         pos++;
-        double val2 = get_d();
+        Node* val2 = get_d();
         if (op == '*')
-            val *= val2;
+            val = make_op('*', val, val2);
         else
-            val /= val2;
+            val = make_op('/', val, val2);
     }
 
     return val;
 }
 
 Node* get_e() {
-    double val = get_t();
+    Node* val = get_t();
     while (s[pos] == '+' || s[pos] == '-') {
         char op = s[pos];
         pos++;
-        double val2 = get_t();
+        Node* val2 = get_t();
         if (op == '+')
-            val += val2;
+            make_op('+', val, val2);
         else
-            val -= val2;
+            make_op('-', val, val2);
     }
 
     return val;
