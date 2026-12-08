@@ -1,3 +1,5 @@
+#pragma once
+
 #include "tree.h"
 
 typedef enum {
@@ -21,11 +23,4 @@ typedef enum {
     FUNC_LOG
 } FuncType;
 
-Node* get_g(const char* str);
-Node* get_e();
-Node* get_t();
-Node* get_d();
-Node* get_p();
-Node* get_parens();
-Node* get_trig(bool* is_read);
-Node* get_n();
+Node* get_g(const char* str, VarTable* var_table);

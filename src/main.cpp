@@ -11,5 +11,6 @@ int main() {
         input_buff[strcspn(input_buff, "\n")] = '\0';
     }
 
-    Node* root = get_g(input_buff);
+    VarTable table = { .size = 0, .capacity = 10 };
+    Node* root = get_g(input_buff, &table);
 }
