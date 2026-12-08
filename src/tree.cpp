@@ -17,6 +17,18 @@ Node* node_ctor(NodeType type, double val, int code, int var_idx, Node* left, No
     return node;
 }
 
+VarTable* var_table_init(size_t size) {
+    VarTable* table = (VarTable*)calloc(1, sizeof(*table));
+    if (!table) {
+        return NULL;
+    }
+    table->names = (const char**)calloc(size, sizeof(*table->names));
+    table->size = 0;
+    table->capacity = size;
+
+    return table;
+}
+
 void node_dtor(Node* node) {
     if (node == NULL)
         return;
@@ -46,7 +58,7 @@ void table_expand(VarTable* table) {
     assert(table);
 
     size_t new_cap = table->capacity * 2 + 1;
-    char** new_names = (char**)realloc(table->names, new_cap * size_t(*new_names));
+    const char** new_names = (const char**)realloc(table->names, new_cap * size_t(*new_names));
     assert(new_names != NULL);
     table->capacity = new_cap;
     table->names = new_names;

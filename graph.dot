@@ -1,0 +1,12 @@
+digraph Tree {
+    rankdir=TB;
+    splines=line;
+    node [shape=record, style=filled, fillcolor="#E6F3FF", color="#4A90E2", fontcolor="#000000", penwidth=1.5];
+    edge [penwidth=1.2];
+
+    node_1 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_1 -> node_3
+    node_3 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_1 -> node_2
+    node_2 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+}

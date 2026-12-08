@@ -12,151 +12,151 @@ typedef struct {
     VarTable* table;
 } Parser;
 
-static Node* parse_n(Parser* p);
-static Node* parse_trig(Parser* p);
-static Node* parse_parens(Parser* p);
-static Node* parse_var(Parser* p);
-static Node* parse_p(Parser* p);
-static Node* parse_d(Parser* p);
-static Node* parse_t(Parser* p);
-static Node* parse_e(Parser* p);
+static Node* parse_n(Parser* ctx);
+static Node* parse_trig(Parser* ctx);
+static Node* parse_parens(Parser* ctx);
+static Node* parse_var(Parser* ctx);
+static Node* parse_p(Parser* ctx);
+static Node* parse_d(Parser* ctx);
+static Node* parse_t(Parser* ctx);
+static Node* parse_e(Parser* ctx);
 
-static Node* parse_n(Parser* p) {
+static Node* parse_n(Parser* ctx) {
     double val = 0.0;
-    int old_pos = p->pos;
+    int old_pos = ctx->pos;
 
-    while (isdigit((unsigned char)p->s[p->pos])) {
-        val = val * 10.0 + (double)(p->s[p->pos] - '0');
-        p->pos++;
+    while (isdigit((unsigned char)ctx->s[ctx->pos])) {
+        val = val * 10.0 + (double)(ctx->s[ctx->pos] - '0');
+        ctx->pos++;
     }
 
-    if (p->s[p->pos] == ',') {
-        p->pos++;
+    if (ctx->s[ctx->pos] == ',') {
+        ctx->pos++;
         double ten_deg = 10.0;
-        while (isdigit((unsigned char)p->s[p->pos])) {
-            val += (double)(p->s[p->pos] - '0') / ten_deg;
+        while (isdigit((unsigned char)ctx->s[ctx->pos])) {
+            val += (double)(ctx->s[ctx->pos] - '0') / ten_deg;
             ten_deg *= 10.0;
-            p->pos++;
+            ctx->pos++;
         }
     }
 
-    assert(old_pos != p->pos);
+    assert(old_pos != ctx->pos);
     return make_num(val);
 }
 
-static Node* parse_trig(Parser* p) {
+static Node* parse_trig(Parser* ctx) {
     int func = 0;
-    int old_pos = p->pos;
+    int old_pos = ctx->pos;
 
-    if (strncmp(&p->s[p->pos], "sin", 3) == 0) {
-        p->pos += 3;
+    if (strncmp(&ctx->s[ctx->pos], "sin", 3) == 0) {
+        ctx->pos += 3;
         func = FUNC_SIN;
-    } else if (strncmp(&p->s[p->pos], "cos", 3) == 0) {
-        p->pos += 3;
+    } else if (strncmp(&ctx->s[ctx->pos], "cos", 3) == 0) {
+        ctx->pos += 3;
         func = FUNC_COS;
-    } else if (strncmp(&p->s[p->pos], "tan", 3) == 0) {
-        p->pos += 3;
+    } else if (strncmp(&ctx->s[ctx->pos], "tan", 3) == 0) {
+        ctx->pos += 3;
         func = FUNC_TAN;
-    } else if (strncmp(&p->s[p->pos], "cot", 3) == 0) {
-        p->pos += 3;
+    } else if (strncmp(&ctx->s[ctx->pos], "cot", 3) == 0) {
+        ctx->pos += 3;
         func = FUNC_COT;
-    } else if (strncmp(&p->s[p->pos], "asin", 4) == 0) {
-        p->pos += 4;
+    } else if (strncmp(&ctx->s[ctx->pos], "asin", 4) == 0) {
+        ctx->pos += 4;
         func = FUNC_ASIN;
-    } else if (strncmp(&p->s[p->pos], "acos", 4) == 0) {
-        p->pos += 4;
+    } else if (strncmp(&ctx->s[ctx->pos], "acos", 4) == 0) {
+        ctx->pos += 4;
         func = FUNC_ACOS;
-    } else if (strncmp(&p->s[p->pos], "atan", 4) == 0) {
-        p->pos += 4;
+    } else if (strncmp(&ctx->s[ctx->pos], "atan", 4) == 0) {
+        ctx->pos += 4;
         func = FUNC_ATAN;
-    } else if (strncmp(&p->s[p->pos], "acot", 4) == 0) {
-        p->pos += 4;
+    } else if (strncmp(&ctx->s[ctx->pos], "acot", 4) == 0) {
+        ctx->pos += 4;
         func = FUNC_ACOT;
-    } else if (strncmp(&p->s[p->pos], "sh", 2) == 0) {
-        p->pos += 2;
+    } else if (strncmp(&ctx->s[ctx->pos], "sh", 2) == 0) {
+        ctx->pos += 2;
         func = FUNC_SH;
-    } else if (strncmp(&p->s[p->pos], "ch", 2) == 0) {
-        p->pos += 2;
+    } else if (strncmp(&ctx->s[ctx->pos], "ch", 2) == 0) {
+        ctx->pos += 2;
         func = FUNC_CH;
-    } else if (strncmp(&p->s[p->pos], "th", 2) == 0) {
-        p->pos += 2;
+    } else if (strncmp(&ctx->s[ctx->pos], "th", 2) == 0) {
+        ctx->pos += 2;
         func = FUNC_TH;
-    } else if (strncmp(&p->s[p->pos], "cth", 3) == 0) {
-        p->pos += 3;
+    } else if (strncmp(&ctx->s[ctx->pos], "cth", 3) == 0) {
+        ctx->pos += 3;
         func = FUNC_CTH;
-    } else if (strncmp(&p->s[p->pos], "ash", 3) == 0) {
-        p->pos += 3;
+    } else if (strncmp(&ctx->s[ctx->pos], "ash", 3) == 0) {
+        ctx->pos += 3;
         func = FUNC_ASH;
-    } else if (strncmp(&p->s[p->pos], "ach", 3) == 0) {
-        p->pos += 3;
+    } else if (strncmp(&ctx->s[ctx->pos], "ach", 3) == 0) {
+        ctx->pos += 3;
         func = FUNC_ACH;
-    } else if (strncmp(&p->s[p->pos], "ath", 3) == 0) {
-        p->pos += 3;
+    } else if (strncmp(&ctx->s[ctx->pos], "ath", 3) == 0) {
+        ctx->pos += 3;
         func = FUNC_ATH;
-    } else if (strncmp(&p->s[p->pos], "acth", 4) == 0) {
-        p->pos += 4;
+    } else if (strncmp(&ctx->s[ctx->pos], "acth", 4) == 0) {
+        ctx->pos += 4;
         func = FUNC_ACTH;
-    } else if (strncmp(&p->s[p->pos], "ln", 2) == 0) {
-        p->pos += 2;
+    } else if (strncmp(&ctx->s[ctx->pos], "ln", 2) == 0) {
+        ctx->pos += 2;
         func = FUNC_LN;
-    } else if (strncmp(&p->s[p->pos], "log", 3) == 0) {
-        p->pos += 3;
-        Node* base = parse_parens(p);
-        Node* arg = parse_p(p);
+    } else if (strncmp(&ctx->s[ctx->pos], "log", 3) == 0) {
+        ctx->pos += 3;
+        Node* base = parse_parens(ctx);
+        Node* arg = parse_p(ctx);
         return make_func(FUNC_LOG, base, arg);
     }
 
-    if (old_pos == p->pos) {
+    if (old_pos == ctx->pos) {
         return NULL;
     }
 
-    Node* arg = parse_p(p);
+    Node* arg = parse_p(ctx);
     return make_func(func, arg, NULL);
 }
 
-static Node* parse_parens(Parser* p) {
-    assert(p->s[p->pos] == '(');
-    p->pos++;
-    Node* val = parse_e(p);
-    assert(p->s[p->pos] == ')');
-    p->pos++;
+static Node* parse_parens(Parser* ctx) {
+    assert(ctx->s[ctx->pos++] == '(');
+    Node* val = parse_e(ctx);
+    assert(ctx->s[ctx->pos++] == ')');
     return val;
 }
 
-static Node* parse_var(Parser* p) {
+static Node* parse_var(Parser* ctx) {
     char input_buff[128] = { 0 };
     size_t size = 0;
 
-    while (isalpha((unsigned char)p->s[p->pos]) || isdigit((unsigned char)p->s[p->pos]) || p->s[p->pos] == '_') {
+    while (isalpha((unsigned char)ctx->s[ctx->pos]) || isdigit((unsigned char)ctx->s[ctx->pos]) || ctx->s[ctx->pos] == '_') {
         if (size >= sizeof(input_buff) - 1) {
             assert(0 && "the input buffer was overflowed");
         }
-        input_buff[size++] = p->s[p->pos++];
+        input_buff[size++] = ctx->s[ctx->pos++];
     }
     input_buff[size] = '\0';
 
-    size_t var_idx = vartable_get_or_add(p->table, input_buff, size);
+    size_t var_idx = vartable_get_or_add(ctx->table, input_buff, size);
+    fprintf(stderr, "\n%s, %d\n", input_buff, var_idx);
     return make_var(var_idx);
 }
 
-static Node* parse_p(Parser* p) {
+static Node* parse_p(Parser* ctx) {
     Node* val = NULL;
 
     bool neg_flag = false;
-    if (p->s[p->pos] == '-') {
+    if (ctx->s[ctx->pos] == '-') {
         neg_flag = true;
-        p->pos++;
+        ctx->pos++;
     }
 
-    if (p->s[p->pos] == '(') {
-        val = parse_parens(p);
-    } else if (isalpha((unsigned char)p->s[p->pos])) {
-        val = parse_trig(p);
+    if (ctx->s[ctx->pos] == '(') {
+        val = parse_parens(ctx);
+    } else if (isalpha((unsigned char)ctx->s[ctx->pos])) {
+        val = parse_trig(ctx);
         if (val == NULL) {
-            val = parse_var(p);
+            fprintf(stderr, "start parse var\n");
+            val = parse_var(ctx);
         }
     } else {
-        val = parse_n(p);
+        val = parse_n(ctx);
     }
 
     if (neg_flag) {
@@ -167,21 +167,21 @@ static Node* parse_p(Parser* p) {
     return val;
 }
 
-static Node* parse_d(Parser* p) {
-    Node* val = parse_p(p);
-    while (p->s[p->pos] == '^') {
-        p->pos++;
-        Node* val2 = parse_p(p);
+static Node* parse_d(Parser* ctx) {
+    Node* val = parse_p(ctx);
+    while (ctx->s[ctx->pos] == '^') {
+        ctx->pos++;
+        Node* val2 = parse_p(ctx);
         val = make_op('^', val, val2);
     }
     return val;
 }
 
-static Node* parse_t(Parser* p) {
-    Node* val = parse_d(p);
-    while (p->s[p->pos] == '*' || p->s[p->pos] == '/') {
-        char op = p->s[p->pos++];
-        Node* val2 = parse_d(p);
+static Node* parse_t(Parser* ctx) {
+    Node* val = parse_d(ctx);
+    while (ctx->s[ctx->pos] == '*' || ctx->s[ctx->pos] == '/') {
+        char op = ctx->s[ctx->pos++];
+        Node* val2 = parse_d(ctx);
         if (op == '*') {
             val = make_op('*', val, val2);
         } else {
@@ -191,11 +191,11 @@ static Node* parse_t(Parser* p) {
     return val;
 }
 
-static Node* parse_e(Parser* p) {
-    Node* val = parse_t(p);
-    while (p->s[p->pos] == '+' || p->s[p->pos] == '-') {
-        char op = p->s[p->pos++];
-        Node* val2 = parse_t(p);
+static Node* parse_e(Parser* ctx) {
+    Node* val = parse_t(ctx);
+    while (ctx->s[ctx->pos] == '+' || ctx->s[ctx->pos] == '-') {
+        char op = ctx->s[ctx->pos++];
+        Node* val2 = parse_t(ctx);
         if (op == '+') {
             val = make_op('+', val, val2);
         } else {
