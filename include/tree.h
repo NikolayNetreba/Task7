@@ -20,7 +20,9 @@ typedef enum {
     FUNC_ATH,
     FUNC_ACTH,
     FUNC_LN,
-    FUNC_LOG
+    FUNC_LOG,
+    FUNC_EXP,
+    FUNC_SQRT
 } FuncType;
 
 typedef struct {
@@ -47,6 +49,30 @@ static const function_t FUNCTIONS[] = {
     { FUNC_ACTH, "acth" },
     { FUNC_LN, "ln" },
     { FUNC_LOG, "log" },
+    { FUNC_EXP, "exp" },
+    { FUNC_SQRT, "sqrt" }
+};
+
+typedef enum {
+    OP_ADD,
+    OP_MUL,
+    OP_SUB,
+    OP_DIV,
+    OP_POW
+} OpType;
+
+typedef struct
+{
+    OpType type;
+    const char* name;
+} operation_t;
+
+static const operation_t OPERATIONS[] = {
+    { OP_ADD, "+" },
+    { OP_MUL, "*" },
+    { OP_SUB, "-" },
+    { OP_DIV, "/" },
+    { OP_POW, "^" }
 };
 
 typedef enum {
@@ -79,3 +105,6 @@ Node* make_func(int func, Node* left, Node* right);
 
 size_t vartable_get_or_add(VarTable* table, const char* name, size_t size);
 VarTable* var_table_init(size_t size);
+
+Node* copy_node(Node* node);
+void node_dtor(Node* node);

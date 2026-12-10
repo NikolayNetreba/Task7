@@ -17,6 +17,10 @@ Node* node_ctor(NodeType type, double val, int code, int var_idx, Node* left, No
     return node;
 }
 
+Node* copy_node(Node* node) {
+    return node_ctor(node->type, node->val, node->code, node->var_idx, node->left, node->right);
+}
+
 VarTable* var_table_init(size_t size) {
     VarTable* table = (VarTable*)calloc(1, sizeof(*table));
     if (!table) {

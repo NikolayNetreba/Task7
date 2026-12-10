@@ -1,3 +1,4 @@
+#include "diff.h"
 #include "dump.h"
 #include "parser.h"
 #include <stdio.h>
@@ -31,4 +32,6 @@ int main(int argc, char* argv[]) {
 
     print_tree_stdout(root, 1);
     show_tree(root, table);
+    Node* first_diff = diff(root, 0);
+    show_tree(first_diff, table);
 }

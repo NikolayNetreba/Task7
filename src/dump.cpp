@@ -9,7 +9,7 @@ void dump_node_var(FILE* file, Node* node, int idx, VarTable* table) {
 }
 
 void dump_node_op(FILE* file, Node* node, int idx) {
-    fprintf(file, "    node_%d [label=\"%c\", shape=circle, style=filled, fillcolor=\"#e3f2fd\"]\n", idx, (char)node->code);
+    fprintf(file, "    node_%d [label=\"%s\", shape=circle, style=filled, fillcolor=\"#e3f2fd\"]\n", idx, OPERATIONS[node->code].name);
 }
 
 void dump_node_func(FILE* file, Node* node, int idx) {
@@ -57,7 +57,15 @@ void show_tree(Node* root, VarTable* table) {
     assert(root);
     assert(table);
 
-    FILE* file = fopen("graph.dot", "w");
+    static int dump_idx = 0;
+    char dot_path[128];
+    char svg_path[128];
+    char cmd[300];
+
+    snprintf(dot_path, sizeof(dot_path), "dump/graph_%03d.dot", ++dump_idx);
+    snprintf(svg_path, sizeof(svg_path), "dump/graph_%03d.svg", dump_idx);
+
+    FILE* file = fopen(dot_path, "w");
     if (file == NULL) {
         // DUMP_ERR
         return;
@@ -74,8 +82,8 @@ void show_tree(Node* root, VarTable* table) {
     fprintf(file, "}\n");
     fclose(file);
 
-    system("dot -Tsvg graph.dot -o graph.svg");
-    system("xdg-open graph.svg &");
+    snprintf(cmd, sizeof(cmd), "dot -Tsvg \"%s\" -o \"%s\"", dot_path, svg_path);
+    system(cmd);
 }
 
 void print_tree_stdout(Node* node, int idx) {

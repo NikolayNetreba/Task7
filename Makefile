@@ -3,7 +3,7 @@ CXXFLAGS = -Wshadow -Winit-self -Wredundant-decls -Wcast-align -Wundef -Wfloat-e
 
 all: diff
 
-diff: obj/dump.o obj/main.o obj/parser.o obj/tree.o
+diff: obj/dump.o obj/main.o obj/parser.o obj/tree.o obj/diff.o
 	$(CXX) $(CXXFLAGS) $^ -o diff
 
 obj/%.o: src/%.cpp
@@ -11,9 +11,10 @@ obj/%.o: src/%.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 obj/dump.o: include/dump.h include/tree.h
-obj/main.o:	include/dump.h include/tree.h include/parser.h
+obj/main.o:	include/dump.h include/tree.h include/parser.h include/diff.h
 obj/parser.o: include/parser.h include/tree.h
 obj/tree.o: include/tree.h
+obj/diff.o: include/diff.h include/tree.h
 
 clear:
 	rm -f diff
