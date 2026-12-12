@@ -93,8 +93,8 @@ Node* parse_var(Parser* ctx) {
     }
     input_buff[size] = '\0';
 
-    size_t var_idx = vartable_get_or_add(ctx->table, input_buff, size);
-    fprintf(stderr, "\n%s, %d\n", input_buff, var_idx);
+    size_t var_idx = vartable_get_or_add(ctx->table, input_buff, size++);
+    // fprintf(stderr, "\n%s, %d\n", input_buff, var_idx);
     return make_var(var_idx);
 }
 
@@ -112,7 +112,6 @@ Node* parse_p(Parser* ctx) {
     } else if (isalpha((unsigned char)ctx->s[ctx->pos])) {
         val = parse_trig(ctx);
         if (val == NULL) {
-            fprintf(stderr, "start parse var\n");
             val = parse_var(ctx);
         }
     } else {

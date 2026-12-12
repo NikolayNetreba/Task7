@@ -1,5 +1,6 @@
 #include "tree.h"
 #include <assert.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -18,7 +19,17 @@ Node* node_ctor(NodeType type, double val, int code, int var_idx, Node* left, No
 }
 
 Node* copy_node(Node* node) {
-    return node_ctor(node->type, node->val, node->code, node->var_idx, node->left, node->right);
+    if (node == NULL) {
+        return NULL;
+    }
+
+    return node_ctor(
+        node->type,
+        node->val,
+        node->code,
+        node->var_idx,
+        copy_node(node->left),
+        copy_node(node->right));
 }
 
 VarTable* var_table_init(size_t size) {
@@ -33,12 +44,25 @@ VarTable* var_table_init(size_t size) {
     return table;
 }
 
-void node_dtor(Node* node) {
+void var_table_dtor(VarTable* table) {
+    if (table == NULL) {
+        return;
+    }
+
+    for (size_t i = 0; i < table->size; i++) {
+        free((void*)table->names[i]);
+    }
+    free(table->names);
+    free(table);
+}
+
+void node_dtorDEF(Node* node, const char* a) {
     if (node == NULL)
         return;
 
-    node_dtor(node->left);
-    node_dtor(node->right);
+    // fprintf(stderr, "%s\n", a);
+    node_dtorDEF(node->left, "");
+    node_dtorDEF(node->right, "");
     free(node);
 }
 
@@ -62,7 +86,7 @@ void table_expand(VarTable* table) {
     assert(table);
 
     size_t new_cap = table->capacity * 2 + 1;
-    const char** new_names = (const char**)realloc(table->names, new_cap * size_t(*new_names));
+    const char** new_names = (const char**)realloc(table->names, new_cap * sizeof(*new_names));
     assert(new_names != NULL);
     table->capacity = new_cap;
     table->names = new_names;
@@ -81,7 +105,7 @@ size_t vartable_get_or_add(VarTable* table, const char* name, size_t size) {
         table_expand(table);
     }
 
-    char* copy = (char*)calloc(size, sizeof(char));
+    char* copy = (char*)calloc(size + 1, sizeof(*copy));
     assert(copy);
     memcpy(copy, name, size);
 

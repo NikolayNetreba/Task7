@@ -13,7 +13,7 @@
 <g id="node1" class="node">
 <title>node_1</title>
 <ellipse fill="#e3f2fd" stroke="#4a90e2" stroke-width="1.5" cx="94" cy="-162" rx="18" ry="18"/>
-<text xml:space="preserve" text-anchor="middle" x="94" y="-156.95" font-family="Times,serif" font-size="14.00" fill="#000000">^</text>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-156.95" font-family="Times,serif" font-size="14.00" fill="#000000">+</text>
 </g>
 <!-- node_3 -->
 <g id="node2" class="node">
@@ -31,7 +31,7 @@
 <g id="node5" class="node">
 <title>node_2</title>
 <ellipse fill="#ccf6cf" stroke="#4a90e2" stroke-width="1.5" cx="126" cy="-90" rx="27" ry="18"/>
-<text xml:space="preserve" text-anchor="middle" x="126" y="-84.95" font-family="Times,serif" font-size="14.00" fill="#000000">4</text>
+<text xml:space="preserve" text-anchor="middle" x="126" y="-84.95" font-family="Times,serif" font-size="14.00" fill="#000000">1</text>
 </g>
 <!-- node_1&#45;&gt;node_2 -->
 <g id="edge4" class="edge">
@@ -42,20 +42,20 @@
 <!-- node_7 -->
 <g id="node3" class="node">
 <title>node_7</title>
-<ellipse fill="#ccf6cf" stroke="#4a90e2" stroke-width="1.5" cx="27" cy="-18" rx="27" ry="18"/>
-<text xml:space="preserve" text-anchor="middle" x="27" y="-12.95" font-family="Times,serif" font-size="14.00" fill="#000000">2</text>
+<polygon fill="#fff8e1" stroke="#4a90e2" stroke-width="1.5" points="54,-36 0,-36 0,0 54,0 54,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-12.95" font-family="Times,serif" font-size="14.00" fill="#000000">x</text>
 </g>
 <!-- node_3&#45;&gt;node_7 -->
 <g id="edge2" class="edge">
 <title>node_3&#45;&gt;node_7</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M55.01,-73.46C50.84,-65.36 45.62,-55.21 40.82,-45.88"/>
-<polygon fill="black" stroke="black" stroke-width="1.2" points="43.99,-44.37 36.3,-37.08 37.76,-47.58 43.99,-44.37"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M55.01,-73.46C51.03,-65.73 46.1,-56.14 41.49,-47.18"/>
+<polygon fill="black" stroke="black" stroke-width="1.2" points="44.63,-45.62 36.94,-38.33 38.4,-48.82 44.63,-45.62"/>
 </g>
 <!-- node_6 -->
 <g id="node4" class="node">
 <title>node_6</title>
 <ellipse fill="#ccf6cf" stroke="#4a90e2" stroke-width="1.5" cx="99" cy="-18" rx="27" ry="18"/>
-<text xml:space="preserve" text-anchor="middle" x="99" y="-12.95" font-family="Times,serif" font-size="14.00" fill="#000000">3</text>
+<text xml:space="preserve" text-anchor="middle" x="99" y="-12.95" font-family="Times,serif" font-size="14.00" fill="#000000">2</text>
 </g>
 <!-- node_3&#45;&gt;node_6 -->
 <g id="edge3" class="edge">

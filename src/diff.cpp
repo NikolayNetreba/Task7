@@ -75,10 +75,10 @@ Node* diff_pow(Node* curr_node, int diff_var_idx) {
     assert(curr_node);
 
     return MUL(
-        MUL(
-            COPY_R,
-            POW(COPY_L, SUB(R, NUM(1)))),
-        DIFF(L));
+        POW(COPY_L, COPY_R),
+        ADD(
+            MUL(DIFF(R), FUNC(FUNC_LN, COPY_L)),
+            MUL(COPY_R, D_LN(L))));
 }
 
 //================= FUNCTION ===================
@@ -86,37 +86,95 @@ Node* diff_pow(Node* curr_node, int diff_var_idx) {
 Node* diff_func(Node* curr_node, int diff_var_idx) {
     assert(curr_node);
 
-    return diff_func_list[curr_node->type](curr_node, diff_var_idx); // подсмотренно у Степы
+    return diff_func_list[curr_node->code](curr_node, diff_var_idx); // подсмотренно у Степы
 }
 
-Node* diff_sin(Node* curr_node, int diff_var_idx) { return SIN(L); }
-Node* diff_cos(Node* curr_node, int diff_var_idx) { return COS(L); }
-Node* diff_tan(Node* curr_node, int diff_var_idx) { return TAN(L); }
-Node* diff_cot(Node* curr_node, int diff_var_idx) { return COT(L); }
+Node* diff_sin(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_SIN(L);
+}
+Node* diff_cos(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_COS(L);
+}
+Node* diff_tan(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_TAN(L);
+}
+Node* diff_cot(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_COT(L);
+}
 
-Node* diff_asin(Node* curr_node, int diff_var_idx) { return ASIN(L); }
-Node* diff_acos(Node* curr_node, int diff_var_idx) { return ACOS(L); }
-Node* diff_atan(Node* curr_node, int diff_var_idx) { return ATAN(L); }
-Node* diff_acot(Node* curr_node, int diff_var_idx) { return ACOT(L); }
+Node* diff_asin(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_ASIN(L);
+}
+Node* diff_acos(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_ACOS(L);
+}
+Node* diff_atan(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_ATAN(L);
+}
+Node* diff_acot(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_ACOT(L);
+}
 
-Node* diff_sh(Node* curr_node, int diff_var_idx) { return SH(L); }
-Node* diff_ch(Node* curr_node, int diff_var_idx) { return CH(L); }
-Node* diff_th(Node* curr_node, int diff_var_idx) { return TH(L); }
-Node* diff_cth(Node* curr_node, int diff_var_idx) { return CTH(L); }
+Node* diff_sh(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_SH(L);
+}
+Node* diff_ch(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_CH(L);
+}
+Node* diff_th(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_TH(L);
+}
+Node* diff_cth(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_CTH(L);
+}
 
-Node* diff_ash(Node* curr_node, int diff_var_idx) { return ASH(L); }
-Node* diff_ach(Node* curr_node, int diff_var_idx) { return ACH(L); }
-Node* diff_ath(Node* curr_node, int diff_var_idx) { return ATH(L); }
-Node* diff_acth(Node* curr_node, int diff_var_idx) { return ACTH(L); }
+Node* diff_ash(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_ASH(L);
+}
+Node* diff_ach(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_ACH(L);
+}
+Node* diff_ath(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_ATH(L);
+}
+Node* diff_acth(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_ACTH(L);
+}
 
-Node* diff_ln(Node* curr_node, int diff_var_idx) { return LN(L); }
-Node* diff_exp(Node* curr_node, int diff_var_idx) { return EXP(L); }
-Node* diff_sqrt(Node* curr_node, int diff_var_idx) { return DIFF_SQRT(L); }
+Node* diff_ln(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_LN(L);
+}
+Node* diff_exp(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_EXP(L);
+}
+Node* diff_sqrt(Node* curr_node, int diff_var_idx) {
+    assert(curr_node);
+    return D_SQRT(L);
+}
 Node* diff_log(Node* curr_node, int diff_var_idx) {
-    Node* ln_b = FUNC(FUNC_LN, COPY_R);
-    Node* ln_a = FUNC(FUNC_LN, COPY_L);
+    Node* tmp = DIV(FUNC(FUNC_LN, COPY_R), FUNC(FUNC_LN, COPY_L));
+    Node* res = DIFF(tmp);
+    node_dtor(tmp);
 
-    return DIFF(DIV(ln_b, ln_a));
+    return res;
 }
 
 //============= Свертка констант =============
@@ -179,6 +237,8 @@ bool eval_op(int op, double a, double b, double* out) {
     }
 }
 
+#include <stdio.h>
+
 bool fold_constants(Node** node_ptr) {
     assert(node_ptr);
 
@@ -186,6 +246,11 @@ bool fold_constants(Node** node_ptr) {
     if (node == NULL) {
         return false;
     }
+
+    // printf("\n=============\n nodeType = %d\n", node->type);
+    // if (node->type == NODE_OP)
+    //     printf("val = %s\n", OPERATIONS[node->code].name);
+    // printf("val=%g, code=%d, var_idx=%d\n", node->val, node->code, node->var_idx);
 
     bool changed = false;
 
@@ -198,12 +263,16 @@ bool fold_constants(Node** node_ptr) {
         }
     }
 
+    if (node->type == NODE_FUNC) { }
+
     if (node->type != NODE_OP) {
         return changed;
     }
 
     Node* l = node->left;
     Node* r = node->right;
+    if (l == NULL || r == NULL)
+        return changed;
 
     // const + const
     if (is_any_num(l) && is_any_num(r)) {
@@ -214,34 +283,86 @@ bool fold_constants(Node** node_ptr) {
         }
     }
 
-    // 0/1 */+
     switch (node->code) {
+    case OP_DIV:
+        if (is_num(l, 0) && !is_num(r, 0)) {
+            replace_node(node_ptr, make_num(0));
+            return true;
+        }
+        if (is_num(r, 1)) {
+            keep_only_child(node_ptr, l);
+            return true;
+        }
+        break;
+
     case OP_ADD:
-        if (is_num(l, 0.0) && r != NULL) {
+        if (is_num(l, 0)) {
             keep_only_child(node_ptr, r);
             return true;
         }
-        if (is_num(r, 0.0) && l != NULL) {
+        if (is_num(r, 0)) {
             keep_only_child(node_ptr, l);
             return true;
         }
         break;
 
-    case OP_MUL:
-        if (is_num(l, 0.0) || is_num(r, 0.0)) {
-            replace_node(node_ptr, make_num(0.0));
-            return true;
-        }
-        if (is_num(l, 1.0) && r != NULL) {
-            keep_only_child(node_ptr, r);
-            return true;
-        }
-        if (is_num(r, 1.0) && l != NULL) {
+    case OP_SUB:
+        if (is_num(r, 0)) {
             keep_only_child(node_ptr, l);
+            return true;
+        }
+        if (is_num(l, 0)) {
+            node_dtor(l);
+            node->code = OP_MUL;
+            node->left = make_num(-1);
             return true;
         }
         break;
 
+    case OP_MUL: {
+        if (is_num(l, 0) || is_num(r, 0)) {
+            replace_node(node_ptr, make_num(0));
+            return true;
+        }
+        if (is_num(l, 1) && r != NULL) {
+            keep_only_child(node_ptr, r);
+            return true;
+        }
+        if (is_num(r, 1) && l != NULL) {
+            keep_only_child(node_ptr, l);
+            return true;
+        }
+
+        Node* num_child = NULL;
+        Node* val_child = NULL;
+
+        if (is_any_num(r) && l->type == NODE_OP && l->code == OP_MUL) {
+            num_child = r;
+            val_child = l;
+        } else if (is_any_num(l) && r->type == NODE_OP && r->code == OP_MUL) {
+            num_child = l;
+            val_child = r;
+        }
+
+        if (num_child != NULL && (is_any_num(val_child->left) || is_any_num(val_child->right))) {
+            Node** inner_num = is_any_num(val_child->right) ? &val_child->right : &val_child->left;
+            Node** inner_var = is_any_num(val_child->right) ? &val_child->left : &val_child->right;
+
+            double res = 0.0;
+            if (eval_op(node->code, num_child->val, (*inner_num)->val, &res)) {
+                Node* u = *inner_var;
+                *inner_var = NULL;
+
+                node_dtor(val_child);
+                node_dtor(num_child);
+
+                node->left = u;
+                node->right = make_num(res);
+                return true;
+            }
+            break;
+        }
+    }
     default:
         break;
     }

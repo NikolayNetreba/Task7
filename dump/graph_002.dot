@@ -4,41 +4,39 @@ digraph Tree {
     node [shape=record, style=filled, fillcolor="#E6F3FF", color="#4A90E2", fontcolor="#000000", penwidth=1.5];
     edge [penwidth=1.2];
 
-    node_1 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_1 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_1 -> node_3
     node_3 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_3 -> node_7
-    node_7 [label="4", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_7 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_7 -> node_15
+    node_15 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_7 -> node_14
+    node_14 [label="2", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_3 -> node_6
-    node_6 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_6 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_6 -> node_13
-    node_13 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_13 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_13 -> node_27
-    node_27 [label="2", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_27 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_13 -> node_26
-    node_26 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_26 [label="ln", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_26 -> node_53
+    node_53 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
     node_6 -> node_12
-    node_12 [label="-", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_12 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_12 -> node_25
-    node_25 [label="4", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_25 [label="2", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_12 -> node_24
-    node_24 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_24 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_24 -> node_49
+    node_49 [label="/", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_49 -> node_99
+    node_99 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_49 -> node_98
+    node_98 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_24 -> node_48
+    node_48 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_1 -> node_2
-    node_2 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
-    node_2 -> node_5
-    node_5 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
-    node_5 -> node_11
-    node_11 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
-    node_5 -> node_10
-    node_10 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
-    node_10 -> node_21
-    node_21 [label="2", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
-    node_10 -> node_20
-    node_20 [label="-", shape=circle, style=filled, fillcolor="#e3f2fd"]
-    node_20 -> node_41
-    node_41 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
-    node_20 -> node_40
-    node_40 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
-    node_2 -> node_4
-    node_4 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_2 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
 }

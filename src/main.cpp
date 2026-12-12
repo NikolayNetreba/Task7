@@ -25,13 +25,21 @@ int main(int argc, char* argv[]) {
         input_buff[strcspn(input_buff, "\n")] = '\0';
     }
 
-    fprintf(stderr, "%s", input_buff);
+    // fprintf(stderr, "%s", input_buff);
 
     VarTable* table = var_table_init(10);
     Node* root = get_g(input_buff, table);
 
-    print_tree_stdout(root, 1);
+    // print_tree_stdout(root, 1);
     show_tree(root, table);
     Node* first_diff = diff(root, 0);
     show_tree(first_diff, table);
+    while (fold_constants(&first_diff))
+        ;
+    show_tree(first_diff, table);
+
+    fclose(file);
+    node_dtor(root);
+    node_dtor(first_diff);
+    var_table_dtor(table);
 }

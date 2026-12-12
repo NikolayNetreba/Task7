@@ -105,6 +105,13 @@ Node* make_func(int func, Node* left, Node* right);
 
 size_t vartable_get_or_add(VarTable* table, const char* name, size_t size);
 VarTable* var_table_init(size_t size);
+void var_table_dtor(VarTable* table);
 
 Node* copy_node(Node* node);
-void node_dtor(Node* node);
+#define node_dtor(node)                   \
+    do {                                  \
+        node_dtorDEF(node, __FUNCTION__); \
+        (node) = NULL;                    \
+    } while (0)
+
+void node_dtorDEF(Node* node, const char* a);
