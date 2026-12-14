@@ -120,5 +120,3 @@ Node* (*const diff_func_list[])(Node* curr_node, int diff_var_idx) = {
     diff_exp,
     diff_sqrt
 };
-
-bool fold_constants(Node** node_ptr);

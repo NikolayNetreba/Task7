@@ -1,5 +1,6 @@
 #include "diff.h"
 #include "dump.h"
+#include "fold_constants.h"
 #include "parser.h"
 #include <stdio.h>
 #include <string.h>

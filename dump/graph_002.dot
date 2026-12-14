@@ -8,35 +8,167 @@ digraph Tree {
     node_1 -> node_3
     node_3 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_3 -> node_7
-    node_7 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_7 [label="cos", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
     node_7 -> node_15
-    node_15 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
-    node_7 -> node_14
-    node_14 [label="2", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_15 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_15 -> node_31
+    node_31 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_31 -> node_63
+    node_63 [label="15", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_31 -> node_62
+    node_62 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_62 -> node_125
+    node_125 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_62 -> node_124
+    node_124 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_15 -> node_30
+    node_30 [label="9", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_3 -> node_6
     node_6 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_6 -> node_13
-    node_13 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_13 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_13 -> node_27
-    node_27 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_27 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_27 -> node_55
+    node_55 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_27 -> node_54
+    node_54 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_54 -> node_109
+    node_109 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_54 -> node_108
+    node_108 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_13 -> node_26
-    node_26 [label="ln", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_26 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_26 -> node_53
-    node_53 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_53 [label="15", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_26 -> node_52
+    node_52 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_52 -> node_105
+    node_105 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_105 -> node_211
+    node_211 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_105 -> node_210
+    node_210 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_52 -> node_104
+    node_104 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_104 -> node_209
+    node_209 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_209 -> node_419
+    node_419 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_209 -> node_418
+    node_418 [label="ln", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_418 -> node_837
+    node_837 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_104 -> node_208
+    node_208 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_208 -> node_417
+    node_417 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_208 -> node_416
+    node_416 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_416 -> node_833
+    node_833 [label="/", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_833 -> node_1667
+    node_1667 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_833 -> node_1666
+    node_1666 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_416 -> node_832
+    node_832 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_6 -> node_12
-    node_12 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
-    node_12 -> node_25
-    node_25 [label="2", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
-    node_12 -> node_24
-    node_24 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
-    node_24 -> node_49
-    node_49 [label="/", shape=circle, style=filled, fillcolor="#e3f2fd"]
-    node_49 -> node_99
-    node_99 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
-    node_49 -> node_98
-    node_98 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
-    node_24 -> node_48
-    node_48 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_12 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_1 -> node_2
-    node_2 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_2 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_2 -> node_5
+    node_5 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_5 -> node_11
+    node_11 [label="cos", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_11 -> node_23
+    node_23 [label="-", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_23 -> node_47
+    node_47 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_47 -> node_95
+    node_95 [label="15", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_47 -> node_94
+    node_94 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_23 -> node_46
+    node_46 [label="7", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_5 -> node_10
+    node_10 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_2 -> node_4
+    node_4 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_4 -> node_9
+    node_9 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_9 -> node_19
+    node_19 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_9 -> node_18
+    node_18 [label="ln", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_18 -> node_37
+    node_37 [label="cos", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_37 -> node_75
+    node_75 [label="-", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_75 -> node_151
+    node_151 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_151 -> node_303
+    node_303 [label="15", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_151 -> node_302
+    node_302 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_75 -> node_150
+    node_150 [label="7", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_4 -> node_8
+    node_8 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_8 -> node_17
+    node_17 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_8 -> node_16
+    node_16 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_16 -> node_33
+    node_33 [label="/", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_33 -> node_67
+    node_67 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_33 -> node_66
+    node_66 [label="cos", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_66 -> node_133
+    node_133 [label="-", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_133 -> node_267
+    node_267 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_267 -> node_535
+    node_535 [label="15", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_267 -> node_534
+    node_534 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_133 -> node_266
+    node_266 [label="7", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_16 -> node_32
+    node_32 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_32 -> node_65
+    node_65 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_65 -> node_131
+    node_131 [label="-1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_65 -> node_130
+    node_130 [label="sin", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_130 -> node_261
+    node_261 [label="-", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_261 -> node_523
+    node_523 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_523 -> node_1047
+    node_1047 [label="15", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_523 -> node_1046
+    node_1046 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_261 -> node_522
+    node_522 [label="7", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_32 -> node_64
+    node_64 [label="-", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_64 -> node_129
+    node_129 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_129 -> node_259
+    node_259 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_259 -> node_519
+    node_519 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_259 -> node_518
+    node_518 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_129 -> node_258
+    node_258 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_258 -> node_517
+    node_517 [label="15", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_258 -> node_516
+    node_516 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_64 -> node_128
+    node_128 [label="0", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
 }
