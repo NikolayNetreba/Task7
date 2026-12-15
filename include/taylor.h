@@ -4,4 +4,4 @@
 #include "tex.h"
 #include "tree.h"
 
-Node* taylor(Node** diff_list, int diff_count, int diff_var_idx, VarTable* table, int point);
+void taylor(Node** diff_list, int diff_count, int diff_var_idx, VarTable* table, int point);

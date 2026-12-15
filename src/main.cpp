@@ -38,13 +38,18 @@ int main(int argc, char* argv[]) {
     UserChoose choose = set_user_choose(table);
     const int diff_list_size = choose.diff_count + 1;
     Node** diff_list = (Node**)calloc(diff_list_size, sizeof(*diff_list));
+    if (diff_list == NULL) {
+        perror("failed allocation");
+        return EXIT_FAILURE;
+    }
+    diff_list[0] = root;
 
     show_tree(root, table);
     tex_begin(table);
     TEX("1. Исходная функция:\n");
     TEX_TREE(root, table);
 
-    TEX("2. Взятие производных\n");
+    TEX("2. Взятие производных:\n");
     for (int i = 1; i <= choose.diff_count; i++) {
         TEX("Взятие %d-ой производной:\n", i);
 
@@ -77,7 +82,7 @@ void close_all(FILE* file, Node** diff_list, size_t list_size,
 
     fclose(file);
 
-    for (size_t i = 0; i < list_size; i++)
+    for (size_t i = 0; i <= list_size; i++)
         node_dtor(diff_list[i]);
 
     free(diff_list);

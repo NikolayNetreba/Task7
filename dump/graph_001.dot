@@ -4,17 +4,37 @@ digraph Tree {
     node [shape=record, style=filled, fillcolor="#E6F3FF", color="#4A90E2", fontcolor="#000000", penwidth=1.5];
     edge [penwidth=1.2];
 
-    node_1 [label="log", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_1 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_1 -> node_3
-    node_3 [label="2", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_3 [label="sin", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
+    node_3 -> node_7
+    node_7 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_7 -> node_15
+    node_15 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_15 -> node_31
+    node_31 [label="15", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_15 -> node_30
+    node_30 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_30 -> node_61
+    node_61 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_30 -> node_60
+    node_60 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_7 -> node_14
+    node_14 [label="9", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_1 -> node_2
-    node_2 [label="+", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_2 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
     node_2 -> node_5
-    node_5 [label="^", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_5 [label="cos", shape=invhouse, style=filled, fillcolor="#f3e5f5"]
     node_5 -> node_11
-    node_11 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
-    node_5 -> node_10
-    node_10 [label="2", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_11 [label="-", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_11 -> node_23
+    node_23 [label="*", shape=circle, style=filled, fillcolor="#e3f2fd"]
+    node_23 -> node_47
+    node_47 [label="15", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_23 -> node_46
+    node_46 [label="x", shape=box, style=filled, fillcolor="#fff8e1"]
+    node_11 -> node_22
+    node_22 [label="7", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
     node_2 -> node_4
-    node_4 [label="1", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
+    node_4 [label="3", shape=ellipse, style=filled, fillcolor="#ccf6cf"]
 }
