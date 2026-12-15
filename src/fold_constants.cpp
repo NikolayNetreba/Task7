@@ -176,9 +176,9 @@ bool eval_func_const(int func_code, double arg, bool has_second_arg, double arg2
     return true;
 }
 
-bool eval_int_func_const(int func_code, double arg, bool has_second_arg, double arg2, double* out) {
+bool eval_int_func_const(Node* node, bool has_second_arg, double arg2, double* out) {
     double res = 0.0;
-    bool is_valid = eval_func_const(node->code, node->left->val, true, node->right->val, &res);
+    bool is_valid = eval_func_const(node->code, node->left->val, has_second_arg, node->right->val, &res);
 
     if (is_int(res, &res) && is_valid) {
         *out = res;
@@ -204,13 +204,13 @@ bool fold_func_node(Node** node_ptr, Node* node, bool children_changed) {
 
     if (l_num && node->right == NULL) {
         double res = 0.0;
-        if (eval_int_func_const(node->code, node->left->val, false, 0.0, &res)) {
+        if (eval_int_func_const(node, false, 0.0, &res)) {
             replace_node(node_ptr, make_num(res));
             return true;
         }
     } else if (l_num && r_num) {
         double res = 0.0;
-        if (eval_int_func_const(node->code, node->left->val, true, node->right->val, &res)) {
+        if (eval_int_func_const(node, true, node->right->val, &res)) {
             replace_node(node_ptr, make_num(res));
             return true;
         }
@@ -333,7 +333,11 @@ bool fold_op_node(Node** node_ptr, Node* node, bool children_changed) {
             return true;
         }
         break;
-
+    case OP_POW:
+        if (is_num(l, 0)) {
+            keep_only_child(node_ptr, make_num(1));
+            return true;
+        }
     default:
         break;
     }

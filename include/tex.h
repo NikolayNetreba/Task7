@@ -18,3 +18,13 @@ void tex_print_tree(Node* node, VarTable* table);
 void tex_begin(VarTable* table);
 void tex_end();
 void tex_diff_step(Node* node, Node* result, int diff_var_idx);
+
+bool need_brackets(const Node* node, const Node* parent);
+void tex_func(Node* node, VarTable* table);
+void tex_op(Node* node, Node* parent, VarTable* table);
+void tex_var(Node* node, VarTable* table);
+void tex_num(Node* node);
+
+void tex_add_sub_mul(Node* node, VarTable* table);
+void tex_div(Node* node, VarTable* table);
+void tex_pow(Node* node, VarTable* table);

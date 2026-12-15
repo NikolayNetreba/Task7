@@ -3,7 +3,7 @@ CXXFLAGS = -fsanitize=address -Wshadow -Winit-self -Wredundant-decls -Wcast-alig
 
 all: diff
 
-diff: obj/dump.o obj/main.o obj/parser.o obj/tree.o obj/diff.o obj/fold_constants.o obj/tex.o
+diff: obj/dump.o obj/main.o obj/parser.o obj/tree.o obj/diff.o obj/fold_constants.o obj/tex.o obj/taylor.o
 	$(CXX) $(CXXFLAGS) $^ -o diff
 
 obj/%.o: src/%.cpp
@@ -16,7 +16,8 @@ obj/tree.o: include/tree.h
 obj/diff.o: include/diff.h include/tree.h
 obj/fold_constants.o: include/fold_constants.h include/tree.h
 obj/tex.o: include/tex.h include/tree.h
-obj/main.o:	include/dump.h include/tree.h include/parser.h include/diff.h include/fold_constants.h
+obj/taylor.o: include/taylor.h include/tex.h include/tree.h include/fold_constants.h include/diff.h
+obj/main.o:	include/dump.h include/tree.h include/parser.h include/diff.h include/fold_constants.h  include/taylor.h
 
 clear:
 	rm -f diff

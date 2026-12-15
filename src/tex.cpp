@@ -5,16 +5,6 @@
 FILE* tex_file = nullptr;
 VarTable* tex_table = nullptr;
 
-bool need_brackets(const Node* node, const Node* parent);
-void tex_func(Node* node, VarTable* table);
-void tex_op(Node* node, Node* parent, VarTable* table);
-void tex_var(Node* node, VarTable* table);
-void tex_num(Node* node);
-
-void tex_add_sub_mul(Node* node, VarTable* table);
-void tex_div(Node* node, VarTable* table);
-void tex_pow(Node* node, VarTable* table);
-
 void (*const tex_op_list[])(Node* node, VarTable* table) = {
     tex_add_sub_mul, // OP_ADD
     tex_add_sub_mul, // OP_MUL
@@ -162,20 +152,16 @@ void tex_print_node(Node* node, Node* parent, VarTable* table) {
     case NODE_VAR:
         tex_var(node, table);
         break;
-        ;
     case NODE_OP: {
         tex_op(node, parent, table);
         break;
-        ;
     }
     case NODE_FUNC: {
         tex_func(node, table);
         break;
-        ;
     }
     default:
         break;
-        ;
     }
 
     return;
