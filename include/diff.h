@@ -17,8 +17,6 @@
 #define DIV(a, b) make_op(OP_DIV, (a), (b))
 #define POW(a, b) make_op(OP_POW, (a), (b))
 
-#define FUNC(f, arg) make_func((f), (arg), NULL)
-
 #define FUNC(fn, arg) make_func((fn), (arg), NULL)
 #define SQRT_N(x) FUNC(FUNC_SQRT, (x))
 

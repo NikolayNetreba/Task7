@@ -86,7 +86,7 @@ Node* diff_pow(Node* curr_node, int diff_var_idx) {
 Node* diff_func(Node* curr_node, int diff_var_idx) {
     assert(curr_node);
 
-    return diff_func_list[curr_node->code](curr_node, diff_var_idx); // подсмотренно у Степы
+    return diff_func_list[curr_node->code](curr_node, diff_var_idx);
 }
 
 Node* diff_sin(Node* curr_node, int diff_var_idx) {

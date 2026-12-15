@@ -28,29 +28,30 @@ typedef enum {
 typedef struct {
     FuncType type;
     const char* name;
+    const char* tex_name;
 } function_t;
 
 static const function_t FUNCTIONS[] = {
-    { FUNC_SIN, "sin" },
-    { FUNC_COS, "cos" },
-    { FUNC_TAN, "tan" },
-    { FUNC_COT, "cot" },
-    { FUNC_ASIN, "asin" },
-    { FUNC_ACOS, "acos" },
-    { FUNC_ATAN, "atan" },
-    { FUNC_ACOT, "acot" },
-    { FUNC_SH, "sh" },
-    { FUNC_CH, "ch" },
-    { FUNC_TH, "th" },
-    { FUNC_CTH, "cth" },
-    { FUNC_ASH, "ash" },
-    { FUNC_ACH, "ach" },
-    { FUNC_ATH, "ath" },
-    { FUNC_ACTH, "acth" },
-    { FUNC_LN, "ln" },
-    { FUNC_LOG, "log" },
-    { FUNC_EXP, "exp" },
-    { FUNC_SQRT, "sqrt" }
+    { FUNC_SIN, "sin", "\\sin" },
+    { FUNC_COS, "cos", "\\cos" },
+    { FUNC_TAN, "tan", "\\tan" },
+    { FUNC_COT, "cot", "\\cot" },
+    { FUNC_ASIN, "asin", "\\arcsin" },
+    { FUNC_ACOS, "acos", "\\arccos" },
+    { FUNC_ATAN, "atan", "\\arctan" },
+    { FUNC_ACOT, "acot", "\\operatorname{arccot}" },
+    { FUNC_SH, "sh", "\\sinh" },
+    { FUNC_CH, "ch", "\\cosh" },
+    { FUNC_TH, "th", "\\tanh" },
+    { FUNC_CTH, "cth", "\\coth" },
+    { FUNC_ASH, "ash", "\\operatorname{arsinh}" },
+    { FUNC_ACH, "ach", "\\operatorname{arcosh}" },
+    { FUNC_ATH, "ath", "\\operatorname{artanh}" },
+    { FUNC_ACTH, "acth", "\\operatorname{arcoth}" },
+    { FUNC_LN, "ln", "\\ln" },
+    { FUNC_LOG, "log", "\\log" },
+    { FUNC_EXP, "exp", "\\exp" },
+    { FUNC_SQRT, "sqrt", "\\sqrt" }
 };
 
 typedef enum {
@@ -65,14 +66,15 @@ typedef struct
 {
     OpType type;
     const char* name;
+    int priority;
 } operation_t;
 
 static const operation_t OPERATIONS[] = {
-    { OP_ADD, "+" },
-    { OP_MUL, "*" },
-    { OP_SUB, "-" },
-    { OP_DIV, "/" },
-    { OP_POW, "^" }
+    { OP_ADD, "+", 1 },
+    { OP_MUL, "*", 2 },
+    { OP_SUB, "-", 1 },
+    { OP_DIV, "/", 2 },
+    { OP_POW, "^", 3 }
 };
 
 typedef enum {
