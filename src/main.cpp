@@ -37,11 +37,12 @@ int main(int argc, char* argv[]) {
 
     show_tree(root, table);
     tex_begin(table);
-    TEX("Исходная функция:\n");
+    TEX("1. Исходная функция:\n");
     TEX_TREE(root, table);
 
+    TEX("2. Взятие производных\n");
     for (int i = 1; i <= choose.diff_count; i++) {
-        TEX("взятие %d-ой производной:\n");
+        TEX("Взятие %d-ой производной:\n");
 
         Node* taken_diff = diff(root, choose.diff_var_idx);
 
@@ -57,6 +58,8 @@ int main(int argc, char* argv[]) {
         diff_list[i] = taken_diff;
         root = taken_diff;
     }
+
+    TEX("3. Разложение по Тейлору\n");
 
     close_all(file, diff_list, choose.diff_count, table);
 
