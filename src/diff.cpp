@@ -1,4 +1,5 @@
 #include "diff.h"
+#include "tex.h"
 #include <assert.h>
 #include <math.h>
 #include <stdlib.h>
@@ -6,18 +7,26 @@
 Node* diff(Node* curr_node, int diff_var_idx) {
     assert(curr_node);
 
+    Node* res = nullptr;
     switch (curr_node->type) {
     case NODE_NUM:
         return diff_const(curr_node);
+        break;
     case NODE_VAR:
-        return diff_var(curr_node, diff_var_idx);
+        res = diff_var(curr_node, diff_var_idx);
+        break;
     case NODE_OP:
-        return diff_op(curr_node, diff_var_idx);
+        res = diff_op(curr_node, diff_var_idx);
+        break;
     case NODE_FUNC:
-        return diff_func(curr_node, diff_var_idx);
+        res = diff_func(curr_node, diff_var_idx);
+        break;
     default:
         return NULL;
     }
+
+    tex_diff_step(curr_node, res, diff_var_idx);
+    return res;
 }
 
 Node* diff_const(Node* curr_node) {

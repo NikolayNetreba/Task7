@@ -2,6 +2,9 @@
 #include <assert.h>
 #include <stdlib.h>
 
+FILE* tex_file = nullptr;
+VarTable* tex_table = nullptr;
+
 bool need_brackets(const Node* node, const Node* parent);
 void tex_func(Node* node, VarTable* table);
 void tex_op(Node* node, Node* parent, VarTable* table);
@@ -20,14 +23,35 @@ void (*const tex_op_list[])(Node* node, VarTable* table) = {
     tex_pow // OP_POW
 };
 
-FILE* tex_file = nullptr;
+const char* phrase_list[] = {
+    "Понизив степень и сгруппировав слагаемые, без труда находим:\n",
+    "Учитывая вышесказанное, в два счёта получаем:\n",
+    "Пропуская скучные промежуточные выкладки:\n",
+    "Из базовых свойств дифференцирования мгновенно вытекает:\n",
+    "Даже ежу понятно, что:\n",
+    "Из сегодняшнего гороскопа следует, что:\n",
+    "Нетрудно заметить что:\n",
+    "Простыми математическими преобразованиями:\n",
+    "Проделав несколько простых вычислений:\n",
+    "Легко получить что:\n",
+    "Раскрывая скобки и приводя подобные достаточно просто получить результат:\n",
+    "После очевидных упрощений имеем:\n",
+    "Путём элементарных алгебраических преобразований получаем:\n",
+    "Отсюда непосредственно следует, что:\n",
+    "Тривиальным образом приходим к выражению:\n",
+    "После ряда рутинных выкладок (здесь не приводятся) выражение принимает вид:\n",
+    "Глядя на выражение пристальным взглядом, получаем:\n",
+    "Применяя школьные знания:\n",
+};
 
-void tex_begin() {
+void tex_begin(VarTable* table) {
     tex_file = fopen("diff.tex", "w");
     if (tex_file == NULL) {
         perror("ERROR OPENING TEX FILE");
         return;
     }
+
+    tex_table = table;
 
     TEX(
         "\\documentclass[a4paper, 12pt]{article}\n"
@@ -52,6 +76,38 @@ void tex_end() {
 
     system("pdflatex -interaction=nonstopmode -halt-on-error diff.tex");
     system("xdg-open diff.pdf");
+}
+
+void tex_diff_step(Node* node, Node* result, int diff_var_idx) {
+    assert(node);
+    assert(result);
+
+    if (!tex_file || !tex_table)
+        return;
+
+    size_t phrase_count = sizeof(phrase_list) / sizeof(phrase_list[0]);
+    TEX("%s", phrase_list[rand() % phrase_count]);
+
+    TEX_MATH_BEGIN();
+
+    TEX("\\left(");
+
+    tex_print_node(node, nullptr, tex_table);
+
+    TEX("\\right)'_{%s} = ",
+        tex_table->names[diff_var_idx]);
+
+    tex_print_node(result, nullptr, tex_table);
+
+    TEX_MATH_END();
+}
+
+void tex_print_tree(Node* node, VarTable* table) {
+    TEX_MATH_BEGIN();
+
+    tex_print_node(node, nullptr, table);
+
+    TEX_MATH_END();
 }
 
 void tex_num(Node* node) {
@@ -99,7 +155,6 @@ void tex_print_node(Node* node, Node* parent, VarTable* table) {
     if (node == nullptr)
         return;
 
-    TEX_MATH_BEGIN();
     switch (node->type) {
     case NODE_NUM:
         tex_num(node);
@@ -122,7 +177,6 @@ void tex_print_node(Node* node, Node* parent, VarTable* table) {
         break;
         ;
     }
-    TEX_MATH_END();
 
     return;
 }

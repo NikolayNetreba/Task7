@@ -4,3 +4,10 @@
 test.cpp
 *.svg
 *.dot
+diff
+diff.aux
+diff.log
+diff.pdf
+diff.tex
+missfont.log
+dump/

@@ -2,45 +2,124 @@
 #include "dump.h"
 #include "fold_constants.h"
 #include "parser.h"
+#include "tex.h"
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 
 const size_t BUFF_SIZE = 1024;
 
-typedef enum {
-    USER_TERMINAL,
-    USER_FILE,
+typedef struct {
+    int diff_count;
+    int diff_var_idx;
+    int taylor_point;
+} UserChoose;
 
-} UserOp;
+UserChoose set_user_choose(VarTable* table);
+void close_all(FILE* file, Node** diff_list, int list_size, VarTable* table);
 
 int main(int argc, char* argv[]) {
+    srand(time(NULL));
     FILE* file = fopen((argc == 2 ? argv[1] : "input.txt"), "r");
     if (file == NULL) {
-        // обработка ошибки
         perror("failed opening");
         return EXIT_FAILURE;
     }
 
     char input_buff[BUFF_SIZE] = { };
-    if (fgets(input_buff, BUFF_SIZE, file) != NULL) {
-        input_buff[strcspn(input_buff, "\n")] = '\0';
-    }
-
-    // fprintf(stderr, "%s", input_buff);
+    fgets(input_buff, BUFF_SIZE, file);
 
     VarTable* table = var_table_init(10);
     Node* root = get_g(input_buff, table);
 
-    // print_tree_stdout(root, 1);
+    UserChoose choose = set_user_choose(table);
+    Node* diff_list[choose.diff_count + 1] = { root };
+
     show_tree(root, table);
-    Node* first_diff = diff(root, 0);
-    show_tree(first_diff, table);
-    while (fold_constants(&first_diff))
-        ;
-    show_tree(first_diff, table);
+    tex_begin(table);
+    TEX("Исходная функция:\n");
+    TEX_TREE(root, table);
+
+    for (int i = 1; i <= choose.diff_count; i++) {
+        TEX("взятие %d-ой производной:\n");
+
+        Node* taken_diff = diff(root, choose.diff_var_idx);
+
+        TEX("После дифференцирования получаем:\n");
+        TEX_TREE(first_diff, table);
+
+        while (fold_constants(&first_diff)) { }
+
+        TEX("После упрощения получаем:\n");
+        TEX_TREE(first_diff, table);
+        show_tree(first_diff, table);
+
+        diff_list[i] = taken_diff;
+        root = taken_diff;
+    }
+
+    close_all(file, diff_list, choose.diff_count, table);
+
+    return 0;
+}
+
+void close_all(FILE* file, Node** diff_list, int list_size, VarTable* table) {
+    tex_end();
 
     fclose(file);
-    node_dtor(root);
-    node_dtor(first_diff);
+    for (int i = 0; i <= list_size; i++)
+        node_dtor(diff_list[i]);
     var_table_dtor(table);
+}
+
+// Пользовательский ввод
+static void clear_buffer() {
+    int ch = 0;
+
+    while ((ch = getchar()) != '\n' && ch != EOF) { }
+}
+
+static int read_int(const char* message, int min, int max) {
+    int value = 0;
+
+    while (true) {
+        printf("%s", message);
+
+        int read_cnt = scanf("%d", &value);
+
+        clear_buffer();
+
+        if (read_cnt == 1 && value >= min && value <= max)
+            return value;
+
+        printf("Некорректный ввод. Попробуйте ещё раз.\n");
+    }
+}
+
+UserChoose set_user_choose(VarTable* table) {
+    assert(table);
+
+    UserChoose res = { };
+
+    if (table->size == 0) {
+        printf("В выражении нет переменных.\n");
+        return res;
+    }
+
+    if (table->size > 1) {
+        printf("\nВыберите переменную по которой будете брать производную и раскладывать:\n");
+
+        for (size_t i = 0; i < table->size; i++)
+            printf("%d. %s\n", i + 1, table->names[i]);
+
+        res.diff_var_idx = read_int("> ", 1, (int)table->size) - 1;
+    } else {
+        res.diff_var_idx = 0;
+    }
+
+    res.diff_count = read_int("\nВведите порядок разложения по Тейлору: ", 0, INT_MAX);
+
+    res.taylor_point = read_int("Введите точку разложения: ");
+
+    return res;
 }
