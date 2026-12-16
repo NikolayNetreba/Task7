@@ -1,6 +1,6 @@
 *.out
 *.o
-*.vscode
+.vscode/
 test.cpp
 *.svg
 *.dot
