@@ -57,7 +57,7 @@ int main(int argc, char* argv[]) {
 
         TEX("После дифференцирования получаем:\n");
         TEX_TREE(taken_diff, table);
-
+        show_tree(taken_diff, table);
         while (fold_constants(&taken_diff)) { }
 
         TEX("После упрощения получаем:\n");
