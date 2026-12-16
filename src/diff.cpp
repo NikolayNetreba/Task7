@@ -25,7 +25,7 @@ Node* diff(Node* curr_node, int diff_var_idx) {
         return NULL;
     }
 
-    tex_diff_step(curr_node, res, diff_var_idx);
+    // tex_diff_step(curr_node, res, diff_var_idx);
     return res;
 }
 
@@ -80,11 +80,60 @@ Node* diff_div(Node* curr_node, int diff_var_idx) {
         POW(COPY_R, NUM(2)));
 }
 
-Node* diff_pow(Node* curr_node, int diff_var_idx) {
-    assert(curr_node);
+// Node* diff_pow(Node* curr_node, int diff_var_idx) {
+//     assert(curr_node);
 
+//     return MUL(
+//         POW(COPY_L, COPY_R),
+//         ADD(
+//             MUL(DIFF(R), FUNC(FUNC_LN, COPY_L)),
+//             MUL(COPY_R, D_LN(L))));
+// }
+
+bool depends_on(const Node* node, int var_idx) {
+    if (node == nullptr)
+        return false;
+
+    if (node->type == NODE_VAR)
+        return node->var_idx == var_idx;
+
+    return depends_on(node->left, var_idx) || depends_on(node->right, var_idx);
+}
+
+Node* diff_pow(Node* curr_node, int diff_var_idx) {
+    assert(curr_node && L && R);
+
+    const bool base_dep = depends_on(L, diff_var_idx);
+    const bool exp_dep = depends_on(R, diff_var_idx);
+
+    // (a^b)' = 0
+    if (!base_dep && !exp_dep)
+        return NUM(0);
+
+    // (u^n)' = n * u^(n-1) * u'
+    if (!exp_dep) {
+        if (R->type == NODE_NUM && R->val == 0)
+            return NUM(0);
+
+        if (R->type == NODE_NUM && R->val == 1)
+            return DIFF(L);
+
+        Node* reduced = R->type == NODE_NUM
+            ? NUM(R->val - 1)
+            : SUB(COPY_R, NUM(1));
+
+        return MUL(MUL(COPY_R, POW(COPY_L, reduced)), DIFF(L));
+    }
+
+    // (a^v)' = a^v * ln(a) * v'
+    if (!base_dep)
+        return MUL(
+            MUL(COPY(curr_node), FUNC(FUNC_LN, COPY_L)),
+            DIFF(R));
+
+    // (u^v)' = u^v * (v' * ln(u) + v * u'/u)
     return MUL(
-        POW(COPY_L, COPY_R),
+        COPY(curr_node),
         ADD(
             MUL(DIFF(R), FUNC(FUNC_LN, COPY_L)),
             MUL(COPY_R, D_LN(L))));

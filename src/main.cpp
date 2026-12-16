@@ -137,7 +137,7 @@ UserChoose set_user_choose(VarTable* table) {
 
     res.diff_count = read_int("\nВведите порядок разложения по Тейлору: ", 0, INT_MAX);
 
-    res.taylor_point = read_int("Введите точку разложения: ", 0, 100);
+    res.taylor_point = read_int("Введите точку разложения: ", 0, 10);
 
     return res;
 }

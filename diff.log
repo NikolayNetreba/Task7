@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 14:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.15)  15 DEC 2026 15:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -628,137 +628,30 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
-st/fonts/enc/dvips/cm-super/cm-super-t2a.enc}] [2] [3] [4] [5] [6]
-Overfull \hbox (544.67256pt too wide) in paragraph at lines 314--314
-\OT1/cmr/m/n/12 = []|$ 
- []
-
-
-Overfull \hbox (544.67256pt too wide) in paragraph at lines 318--318
-\OT1/cmr/m/n/12 = [] 
- []
-
-[7]
-Overfull \hbox (544.67256pt too wide) in paragraph at lines 322--322
-\OT1/cmr/m/n/12 = [] 
- []
-
-
-Overfull \hbox (560.7003pt too wide) in paragraph at lines 326--326
-|  \OMS/cmsy/m/n/12 ^^A [][] 
- []
-
-[8]
-Overfull \hbox (562.03362pt too wide) in paragraph at lines 350--350
-|  \OMS/cmsy/m/n/12 ^^A [][] 
- []
-
-[9] [10] [11]
-Overfull \hbox (372.04395pt too wide) in paragraph at lines 474--474
-|  \OMS/cmsy/m/n/12 ^^A [][] ^^A [] []\OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \
-OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7[]| \OMS/cmsy/m/n/12 ^^
-A []^^@\OT1/cmr/m/n/12 15[]| + [] \OMS/cmsy/m/n/12 ^^A [][] []\OT1/cmr/m/n/12 1
-5 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 
-7[]| \OMS/cmsy/m/n/12 ^^A []\OT1/cmr/m/n/12 0 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/i
-t/12 x \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1 \OMS/cmsy/m/
-n/12 ^^@ \OT1/cmr/m/n/12 0[]| \OMS/cmsy/m/n/12 ^^A []^^@\OT1/cmr/m/n/12 15[]| +
- [] []15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/
-m/n/12 7[]| \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 0[]|[]|[]|[]| 
- []
-
-[12]
-Overfull \hbox (372.04395pt too wide) in paragraph at lines 478--478
-|  \OMS/cmsy/m/n/12 ^^A [][] ^^A [] []\OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \
-OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7[]| \OMS/cmsy/m/n/12 ^^
-A []^^@\OT1/cmr/m/n/12 15[]| + [] \OMS/cmsy/m/n/12 ^^A [][] []\OT1/cmr/m/n/12 1
-5 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 
-7[]| \OMS/cmsy/m/n/12 ^^A []\OT1/cmr/m/n/12 0 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/i
-t/12 x \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1 \OMS/cmsy/m/
-n/12 ^^@ \OT1/cmr/m/n/12 0[]| \OMS/cmsy/m/n/12 ^^A []^^@\OT1/cmr/m/n/12 15[]| +
- [] []15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/
-m/n/12 7[]| \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 0[]|[]|[]|[]| 
- []
-
-
-Overfull \hbox (562.03362pt too wide) in paragraph at lines 478--478
-|  \OMS/cmsy/m/n/12 ^^A [][] 
- []
-
-[13] [14] [15] [16] [17] [18] [19]
-Overfull \hbox (372.04395pt too wide) in paragraph at lines 674--674
-|  \OMS/cmsy/m/n/12 ^^A [][] ^^A [] []\OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \
-OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7[]| \OMS/cmsy/m/n/12 ^^
-A []^^@\OT1/cmr/m/n/12 15[]| + [] \OMS/cmsy/m/n/12 ^^A [][] []\OT1/cmr/m/n/12 1
-5 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 
-7[]| \OMS/cmsy/m/n/12 ^^A []\OT1/cmr/m/n/12 0 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/i
-t/12 x \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1 \OMS/cmsy/m/
-n/12 ^^@ \OT1/cmr/m/n/12 0[]| \OMS/cmsy/m/n/12 ^^A []^^@\OT1/cmr/m/n/12 15[]| +
- [] []15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/
-m/n/12 7[]| \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 0[]|[]|[]|[]| 
- []
-
-
-Overfull \hbox (562.03362pt too wide) in paragraph at lines 674--674
-|  \OMS/cmsy/m/n/12 ^^A [][] 
- []
-
-[20]
-Overfull \vbox (309.22401pt too high) has occurred while \output is active []
-
-
-[21]
-Overfull \hbox (356.71085pt too wide) in paragraph at lines 678--678
-\OMS/cmsy/m/n/12 ^^A [][] ^^A [] []\OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \OML
-/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7[]| \OMS/cmsy/m/n/12 ^^A [
-]^^@\OT1/cmr/m/n/12 15[]| + [] \OMS/cmsy/m/n/12 ^^A [][] []\OT1/cmr/m/n/12 15 \
-OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7[]
-| \OMS/cmsy/m/n/12 ^^A []\OT1/cmr/m/n/12 0 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/1
-2 x \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/1
-2 ^^@ \OT1/cmr/m/n/12 0[]| \OMS/cmsy/m/n/12 ^^A []^^@\OT1/cmr/m/n/12 15[]| + []
- []15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n
-/12 7[]| \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 0[]|[]|[]|[]| 
- []
-
-
-Overfull \hbox (548.03383pt too wide) in paragraph at lines 678--678
-\OMS/cmsy/m/n/12 ^^A [][] 
- []
-
-
-Overfull \vbox (165.48279pt too high) has occurred while \output is active []
-
-
-[22]
-Overfull \hbox (107.99046pt too wide) in paragraph at lines 682--682
-\OMS/cmsy/m/n/12 ^^A [][] 
- []
-
-[23] (./diff.aux)
+st/fonts/enc/dvips/cm-super/cm-super-t2a.enc}] (./diff.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 6050 strings out of 468763
- 90641 string characters out of 5456740
- 597454 words of memory out of 6000000
- 34838 multiletter control sequences out of 15000+600000
+ 6047 strings out of 468763
+ 90626 string characters out of 5456740
+ 506445 words of memory out of 6000000
+ 34835 multiletter control sequences out of 15000+600000
  633168 words of font info for 59 fonts, out of 8000000 for 9000
  452 hyphenation exceptions out of 8191
- 72i,10n,86p,7272b,280s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,6n,86p,270b,208s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texli
-ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/f
-onts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/t
-ype1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/cm-super/sfrm1200.pfb>
-Output written on diff.pdf (23 pages, 142090 bytes).
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/cm-super/sfrm1200.pfb>
+Output written on diff.pdf (1 page, 63255 bytes).
 PDF statistics:
- 119 PDF objects out of 1000 (max. 8388607)
- 77 compressed objects within 1 object stream
+ 39 PDF objects out of 1000 (max. 8388607)
+ 23 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 
