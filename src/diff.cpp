@@ -25,7 +25,7 @@ Node* diff(Node* curr_node, int diff_var_idx) {
         return NULL;
     }
 
-    // tex_diff_step(curr_node, res, diff_var_idx);
+    tex_diff_step(curr_node, res, diff_var_idx);
     return res;
 }
 

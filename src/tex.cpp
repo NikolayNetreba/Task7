@@ -51,6 +51,12 @@ void tex_begin(VarTable* table) {
         "\\usepackage{amsmath, amssymb}\n"
         "\\usepackage[left=2cm, right=2cm, top=2cm, bottom=2cm]{geometry}\n"
         "\\usepackage{breqn}\n"
+        "\\usepackage{breqn}\n"
+        "\\breqnsetup{layout=A,breakdepth=8}\n"
+        "\\eqinterlinepenalty=0\n"
+        "\\makeatletter\n"
+        "\\mathchardef\\bop@incr=1000\\relax\n"
+        "\\makeatother\n"
         "\\usepackage{graphicx}\n"
         "\\usepackage{float}\n"
         "\\begin{document}\n");

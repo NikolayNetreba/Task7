@@ -54,6 +54,7 @@ Node* diff(Node* curr_node, int diff_var_idx);
 Node* diff_const(Node* curr_node);
 Node* diff_var(Node* curr_node, int diff_var_idx);
 
+//=============== OPERATION =======================
 Node* diff_op(Node* curr_node, int diff_var_idx);
 Node* diff_sum(Node* curr_node, int diff_var_idx);
 Node* diff_mul(Node* curr_node, int diff_var_idx);
@@ -71,6 +72,7 @@ Node* (*const diff_op_list[])(Node* current_node, int diff_var_idx) = {
 
 Node* diff_func(Node* curr_node, int diff_var_idx);
 
+//============ FUNC ===============
 Node* diff_sin(Node* curr_node, int diff_var_idx);
 Node* diff_cos(Node* curr_node, int diff_var_idx);
 Node* diff_tan(Node* curr_node, int diff_var_idx);
